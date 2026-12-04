@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ArcVielLouvent/kirakustore",
+  "title": "KirakuStore",
+  "description": "Your prompts, snippets and links ranked by real use, readable and writable from any AI tool.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kirakustore.com",
+  "repository": {
+    "url": "https://github.com/ArcVielLouvent/kiraku-store-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kirakustore.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token created in KirakuStore under AI tools (read, write, or both).",
+          "value": "Bearer {kiraku_token}",
+          "isRequired": true,
+          "variables": {
+            "kiraku_token": {
+              "description": "Your KirakuStore token (starts with kk_).",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
